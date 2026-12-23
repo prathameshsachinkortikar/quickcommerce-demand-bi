@@ -14,3 +14,31 @@ An end-to-end data engineering and machine learning project simulating a high-ve
 - **Python** (Pandas, NumPy, Scikit-Learn)
 - **SQL / SQLite** (Window Functions, CTEs)
 - **Streamlit & Plotly** (Interactive UI & Data Visualization)
+
+
+# quickcommerce-demand-bi
+
+End-to-end Business Intelligence and predictive stockout engine for a quick-commerce dark-store network (inspired by Blinkit). Built with **Python, SQLite, Scikit-Learn, Streamlit, and Plotly**, it simulates 90 days of inventory movements, order flows, and delivery SLA performance.
+
+## Key Features
+- **Relational Data Pipeline:** Loads multi-store order and inventory logs into SQLite and computes rolling demand, fill rates, and lost-revenue metrics using SQL CTEs and window functions.
+- **Predictive Demand & Stockout Engine:** Trains a `RandomForestRegressor` on calendar and operational signals (weekends, rain alerts, lagged SKU demand) to forecast next-day SKU demand and flag reorder risks.
+- **Interactive BI Dashboard:** Streamlit + Plotly views for dark-store revenue leakage, SLA attainment (12-minute target), and prioritized replenishment queues.
+
+## Tech Stack
+- **Data & ML:** Python, Pandas, NumPy, Scikit-Learn
+- **Storage & Analytics SQL:** SQLite (CTEs, window functions)
+- **Visualization & App:** Streamlit, Plotly
+
+## Project Structure (Suggested)
+```text
+quickcommerce-demand-bi/
+├── data/               # Simulated 90-day CSV/SQLite fixtures
+├── sql/                # Schema, CTEs, and window-function queries
+├── src/
+│   ├── simulate.py     # Synthetic dark-store & weather/SLA generator
+│   ├── pipeline.py     # SQLite ingestion & feature engineering
+│   ├── train.py        # Time-aware train/val split & model export
+│   └── metrics.py      # Fill rate, SLA %, stockout revenue loss
+├── app.py              # Streamlit dashboard
+└── requirements.txt
